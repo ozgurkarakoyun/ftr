@@ -9,6 +9,19 @@ CORS(app)
 DB_PATH = os.environ.get('DB_PATH', 'fiztак.db')
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
 
+# Keep these four unavailable without changing other AI or manual workflows.
+DISABLED_AI_PATHS = frozenset({
+    '/api/ai/seans-notu',
+    '/api/ai/epikriz',
+    '/api/ai/randevu-oneri',
+    '/api/ai/ilerleme-analiz',
+})
+
+@app.before_request
+def disabled_ai_actions():
+    if request.method == 'POST' and request.path in DISABLED_AI_PATHS:
+        return jsonify({'error': 'Bu yapay zekâ işlevi devre dışı.'}), 403
+
 def get_db():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row

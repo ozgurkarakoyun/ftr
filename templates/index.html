@@ -262,6 +262,8 @@ tr:last-child td{border-bottom:none}
 .anal-stat-v{font-size:22px;font-weight:700;color:var(--acc)}
 .anal-stat-n{font-size:11px;color:var(--tx2);margin-top:3px}
 @media(max-width:768px){.anal-grid{grid-template-columns:repeat(2,1fr)}}
+.ai-btn:disabled[title="Bu yapay zekâ işlevi devre dışı."]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.ai-disabled-notice{font-size:12px;color:var(--muted,#566);margin:0 0 12px}
 .epikriz-preview{background:#fff;border:1px solid var(--bdr);border-radius:var(--r2);padding:20px;font-size:13px;line-height:1.8;white-space:pre-wrap;font-family:'Georgia',serif;max-height:400px;overflow-y:auto}
 </style>
 </head>
@@ -496,12 +498,13 @@ tr:last-child td{border-bottom:none}
                   <input type="hidden" id="ai-hasta-id">
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-                  <button class="ai-btn ai-btn-p" id="btn-ai-seans-notu">📝 Seans Notu</button>
-                  <button class="ai-btn ai-btn-b" id="btn-ai-epikriz">📋 Epikriz</button>
-                  <button class="ai-btn ai-btn-g" id="btn-ai-randevu-oneri">📅 Randevu Önerisi</button>
-                  <button class="ai-btn ai-btn-o" id="btn-ai-ilerleme">📊 İlerleme Analizi</button>
+                  <button class="ai-btn ai-btn-p" id="btn-ai-seans-notu" disabled title="Bu yapay zekâ işlevi devre dışı.">📝 Seans Notu</button>
+                  <button class="ai-btn ai-btn-b" id="btn-ai-epikriz" disabled title="Bu yapay zekâ işlevi devre dışı.">📋 Epikriz</button>
+                  <button class="ai-btn ai-btn-g" id="btn-ai-randevu-oneri" disabled title="Bu yapay zekâ işlevi devre dışı.">📅 Randevu Önerisi</button>
+                  <button class="ai-btn ai-btn-o" id="btn-ai-ilerleme" disabled title="Bu yapay zekâ işlevi devre dışı.">📊 İlerleme Analizi</button>
                 </div>
-                <div id="ai-doc-result" style="display:none">
+                <p class="ai-disabled-notice">Bu dört yapay zekâ işlevi devre dışı.</p>
+                 <div id="ai-doc-result" style="display:none">
                   <div class="epikriz-preview" id="ai-doc-text"></div>
                   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
                     <button class="ai-btn ai-btn-p" id="btn-ai-doc-kaydet" style="font-size:12px;padding:8px 14px">💾 Kaydet</button>
